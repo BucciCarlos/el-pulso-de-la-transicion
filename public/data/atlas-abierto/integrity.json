@@ -1,0 +1,33 @@
+{
+  "schema_version": "atlas-abierto-r1/1.0.0",
+  "archivos": {
+    "atlas-abierto-provincial.json": {
+      "bytes": 320555,
+      "sha256": "92e2d6ec2530b20e64f85849e1df902fb5a878747a1aeff33b6d7bbe26d84688"
+    },
+    "atlas-abierto-centrales.json": {
+      "bytes": 33994,
+      "sha256": "f7578279deaac392db2c19d1abc223d419ce33c2c4d046cd9863461bc0443a9a"
+    },
+    "atlas-abierto-metadatos.json": {
+      "bytes": 9863,
+      "sha256": "3685d5a06830cdc92641d45fa78007b35bd3f5ffb848ea2ad073265f297a4464"
+    },
+    "ATRIBUCION.md": {
+      "bytes": 2400,
+      "sha256": "44a62af3a806c40872d5966e250da0b7d4ab587e8d200ff829a8d1498f1986ba"
+    },
+    "provincias_web.geojson": {
+      "bytes": 175625,
+      "sha256": "3944863f366007a121988cd7db045c1f5ed9eef24a96caf3b977b8bb843f5ea6"
+    },
+    "provincias_web_insulares_antartida.geojson": {
+      "bytes": 137850,
+      "sha256": "684169885e025fd242ffd2482d46c8caaf0dfde695d43e307fdea2a32e347d4d"
+    },
+    "cartografia_procedencia.json": {
+      "bytes": 7298,
+      "sha256": "f4a342a428f0d7ad842136860ce3cb9b8f11e461c5cb3fe85cea7e9a6ec37e8c"
+    }
+  }
+}

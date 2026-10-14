@@ -1,0 +1,46 @@
+{
+  "name": "el-pulso-de-la-transicion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:review": "vite --mode review --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "check": "tsc -b",
+    "test:e2e": "playwright test",
+    "verify": "npm run check && npm test && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "5.2.8",
+    "@fontsource-variable/source-serif-4": "5.2.8",
+    "d3-dsv": "3.0.1",
+    "d3-geo": "3.1.1",
+    "d3-scale": "4.0.2",
+    "d3-shape": "3.2.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "react-router-dom": "7.18.4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.56.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
+    "@types/d3-dsv": "3.0.7",
+    "@types/d3-geo": "3.1.0",
+    "@types/d3-scale": "4.0.9",
+    "@types/d3-shape": "3.1.7",
+    "@types/node": "24.9.1",
+    "@types/react": "19.1.16",
+    "@types/react-dom": "19.1.9",
+    "jsdom": "26.1.0",
+    "node": "24.9.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "5.0.4"
+  }
+}

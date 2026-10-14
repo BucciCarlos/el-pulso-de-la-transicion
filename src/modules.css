@@ -1,0 +1,158 @@
+/* Armonización R6 de las páginas internas con la portada R5.
+   Todo está acotado a #root.is-module, .mod-* y los contenedores .stage/.notes para no alterar la portada. */
+#root.is-module{max-width:none;padding:0}
+#root.is-module .skip-links{left:max(12px,calc((100vw - 1440px)/2 + 12px))}
+#root.is-module .site-footer{max-width:1440px;margin:0 auto;padding:32px 48px 40px;border-top:0}
+#root.is-module .site-footer>*{max-width:80ch}
+
+.mod{--gut:max(48px,calc((100% - 1344px)/2));display:block}
+
+/* Barra superior: misma barra oscura de la portada, con el nombre del proyecto como marca */
+.mod-bar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 40px}
+.mod-wordmark{font-family:var(--serif);font-size:1.25rem;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0;padding:10px 0;color:#F1F6F7}
+
+/* Cabecera del módulo: título, contexto y filtros sobre fondo petróleo */
+.mod-hero{--bg:#0A2A35;--fg:#F1F6F7;--muted:#BBCDD3;--line:rgba(255,255,255,.28);--link:#8ADBF0;--panel:#0F3846;background:var(--bg);color:var(--fg);padding:30px var(--gut) 24px;border-top:1px solid rgba(255,255,255,.12)}
+.mod-hero-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:12px 56px;align-items:end;margin-bottom:22px}
+.mod-hero .module-heading{margin:0}
+.mod-hero .module-name{color:var(--link);font-weight:600;margin:0 0 10px}
+.mod-hero h2:focus{outline:none;box-shadow:none}
+.mod-hero h2{color:var(--fg);font-size:clamp(1.875rem,3.4vw,2.75rem);letter-spacing:-.025em;line-height:1.06;max-width:none;overflow-wrap:anywhere}
+.mod-lead{color:var(--muted)}
+.mod-lead .project-kicker{color:var(--muted);margin:0 0 6px;font-size:.9375rem}
+.mod-lead .intro{font-size:1rem;line-height:1.5;color:var(--fg);max-width:46ch;margin:0}
+.mod-hero :focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 2px var(--bg)}
+.mod-hero a{color:var(--link)}
+
+.mod-hero .query-band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:end;padding:18px 0 0;margin:0;border-top:1px solid var(--line);border-bottom:0}
+.mod-hero .query-fields{gap:16px 20px}
+.mod-hero .query-fields label{font-weight:600;font-size:.9375rem;gap:6px}
+.mod-hero select{background:var(--panel);color:var(--fg);border-color:rgba(255,255,255,.55);border-radius:6px}
+.mod-hero select option{background:#0F3846;color:#F1F6F7}
+.mod-hero button{background:#fff;color:#0A2A35;border-color:#fff;border-radius:6px}
+.mod-hero button.secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.mod-hero button:disabled,.mod-hero select:disabled{opacity:.6}
+.mod-hero .query-actions{margin:0;flex-wrap:nowrap}
+.mod-hero .query-message{grid-column:1/-1;margin:0;min-height:0;color:var(--muted)}
+.mod-hero .state{background:var(--panel);color:var(--fg);border-left-color:var(--link)}
+
+/* Cuerpo: el gráfico primero, sobre blanco */
+.mod-body{padding:28px var(--gut) 0;background:#fff;min-width:0}
+.mod-body .state{margin:0 0 24px}
+.stage{min-width:0}
+.mod-body .applied-summary{font-size:.9375rem;color:var(--secondary);max-width:80ch;margin:12px 0 16px}
+.mod-body .year-toggle{margin:0 0 4px;gap:10px}
+.mod-body .year-toggle legend{font-size:.875rem;font-weight:600;color:var(--secondary);margin-bottom:8px;padding:0}
+.mod-body .year-toggle label{border:1px solid var(--secondary);border-radius:999px;padding:0 18px 0 14px;font-weight:600;background:#fff}
+.mod-body .year-toggle label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.mod-body .year-toggle label:has(input:checked) input{accent-color:#fff}
+.mod-body .year-toggle label:has(input:disabled){opacity:.55}
+.mod-body .year-toggle p{margin:0}
+
+.chart{margin:20px 0 32px}
+.chart figcaption h3{font-family:var(--serif);font-size:clamp(1.375rem,2.4vw,1.875rem);letter-spacing:-.015em;line-height:1.15;margin:0 0 6px}
+.chart figcaption .small{margin:0 0 12px}
+.chart-legend span,.map-legend span{border:1px solid var(--rule);border-radius:999px;padding:4px 12px 4px 8px;background:#fff}
+.chart-legend{gap:8px 10px;margin:20px 0 8px}
+.map-legend{gap:8px 10px}
+.read-year{flex-direction:row;align-items:center;max-width:none;gap:12px;margin:20px 0 12px}
+.read-year select{width:auto;min-width:120px}
+.point-reading{background:var(--context);border-radius:8px;padding:20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px 24px;margin:0 0 8px}
+.point-reading p{display:flex;flex-direction:column;gap:2px;font-size:.875rem;color:var(--secondary);min-width:0;overflow-wrap:anywhere}
+.point-reading strong{font-family:var(--serif);font-size:1.375rem;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums}
+.mod-body .climate-note{border-block:0;border-left:3px solid var(--action);padding:4px 0 4px 16px;max-width:76ch;margin:16px 0}
+.aligned-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.aligned-charts .chart{margin:20px 0 24px}
+.series-table{border:1px solid var(--rule);border-radius:6px;padding:0 16px;margin:8px 0 0}
+
+/* Barra de herramientas del gráfico: control de vista y resumen en una sola fila */
+.stage-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px;margin:0 0 8px}
+.stage-toolbar .applied-summary{margin:0 0 6px;flex:1 1 320px;max-width:62ch}
+.stage-toolbar .year-toggle{margin:0;flex:0 1 auto}
+
+/* Atlas: mapa protagonista y panel lateral como lectura del mapa */
+.atlas-layout{grid-template-columns:minmax(0,2.3fr) minmax(300px,1fr);gap:40px}
+.territorial-figure figcaption h3{font-family:var(--serif);font-size:clamp(1.375rem,2.4vw,1.875rem);letter-spacing:-.015em;margin:0 0 6px}
+.territorial-figure figcaption p{font-size:.9375rem;margin:0 0 10px}
+.territorial-figure figcaption a{font-size:.9375rem}
+.atlas-map{max-height:780px}
+.atlas-margin .reading-section{background:var(--context);border:0;border-radius:8px;padding:18px 20px 16px;margin:0 0 16px}
+.atlas-margin .reading-section h3{font-size:1rem;font-weight:700;color:var(--secondary);margin:0 0 12px;letter-spacing:.01em}
+.atlas-margin .province-list{background:#fff;border:1px solid var(--rule);border-radius:6px;padding-inline:12px}
+.atlas-margin .rank-row{background:transparent;padding:10px 0}
+.atlas-margin .bar-track{background:#fff}
+.atlas-margin .bar-track>span{background:var(--action)}
+.atlas-coverage{background:var(--context);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.9375rem}
+.atlas-coverage h3{font-size:1rem;margin:0 0 6px}
+.atlas-coverage p{margin:0 0 6px;max-width:none}
+.atlas-coverage .climate-note{margin:8px 0 0;font-family:var(--sans);border-left:3px solid var(--ink);background:#fff;padding:8px 12px}
+.marker-control{margin:12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.marker-control p{margin:0;flex:1 1 260px}
+.map-source{margin-top:12px}
+
+/* Bloque de datos, tablas y método: banda gris de lectura detallada */
+.notes{background:var(--context);margin:48px calc(-1*var(--gut)) 0;padding:44px var(--gut) 8px;min-width:0}
+.notes h3{font-family:var(--serif);font-size:clamp(1.25rem,2vw,1.625rem);letter-spacing:-.01em;margin:0 0 14px}
+.notes .data-table{margin:0 0 40px}
+.notes .table-scroll{background:#fff;border:1px solid var(--rule);border-radius:6px}
+.notes thead th{background:#DCE6E9}
+.notes caption{padding:12px 16px 0;margin:0 0 12px}
+.notes .method,.notes .series-table,.notes .park-section{margin:0 0 32px}
+.notes .method{border-top:0;padding-top:0}
+.notes .series-table{background:#fff}
+.notes .park-section{margin-top:0}
+.notes .climate-note{margin:16px 0}
+.mod-sources{background:var(--context);margin-top:0;padding:8px var(--gut) 56px}
+.mod-body:not(:has(.notes))+.mod-sources{margin-top:48px;padding-top:40px}
+.mod-sources .method,.mod-sources .global-method{border-top:0;padding-top:0;margin:0 0 24px;max-width:80ch}
+.mod-sources h3{font-family:var(--serif);font-size:clamp(1.25rem,2vw,1.625rem);letter-spacing:-.01em;margin:0 0 12px}
+.mod-sources .global-method{border-top:1px solid var(--rule);padding-top:24px}
+.mod-sources .method+.global-method{margin-top:8px}
+
+@media(max-width:1199px){
+ #root.is-module .site-footer{padding-inline:32px}
+ .mod{--gut:32px}
+ .mod-hero-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:22px}
+ .mod-lead .intro{max-width:62ch}
+ .mod-hero .query-band{grid-template-columns:minmax(0,1fr)}
+ .mod-hero .query-fields{grid-template-columns:1fr 1fr}
+ .aligned-charts,.atlas-layout{grid-template-columns:minmax(0,1fr)}
+ .atlas-layout{gap:32px}
+}
+@media(max-width:767px){
+ #root.is-module .site-footer{padding-inline:16px}
+ .mod{--gut:16px}
+ .mod-wordmark{font-size:1.125rem;padding:8px 0 2px}
+ .mod-hero{padding-top:24px;padding-bottom:20px}
+ .mod-hero-grid{margin-bottom:18px}
+ .mod-lead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ .mod-hero .query-fields{grid-template-columns:1fr 1fr;gap:12px}
+ .mod-hero .query-fields label:not(:nth-last-child(-n+2)){grid-column:1/-1}
+ .mod-hero .query-actions button{flex:1 1 140px}
+ .mod-hero .query-actions{flex-wrap:wrap}
+ .mod-body{padding-top:24px}
+ .chart{margin:16px 0 24px}
+ .point-reading{display:grid;padding:16px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+ .notes{margin-top:36px;padding-top:32px}
+ .atlas-layout{gap:24px}
+ .map-body{padding:12px}
+}
+
+/* Mapa: escenario enmarcado; leyenda y recuadros australes junto al mapa en escritorio */
+.map-body{border:1px solid var(--rule);border-radius:8px;padding:20px;background:#fff}
+@media(min-width:1200px){
+ .map-body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(170px,1fr);gap:0 20px;align-items:start}
+ .map-body>.atlas-map{grid-column:1;grid-row:1/span 3}
+ .map-body>.size-legend{grid-column:2;grid-row:1;align-self:start;margin:0}
+ .map-body>.map-insets{grid-column:2;grid-row:2;grid-template-columns:1fr;margin-top:8px}
+ .map-body>p{grid-column:2}
+}
+.size-legend{gap:12px 16px}
+
+.territorial-figure figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px}
+.territorial-figure figcaption h3{flex:1 0 100%}
+.territorial-figure figcaption p{margin:0 0 8px;flex:1 1 360px}
+.territorial-figure .map-legend{margin:8px 0}
+.territorial-figure .map-legend p{margin:0}
+.map-insets figcaption{font-size:.8125rem}
+.map-insets svg{max-height:96px}
+.atlas-main{min-width:0}

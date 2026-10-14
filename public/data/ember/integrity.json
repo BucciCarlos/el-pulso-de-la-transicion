@@ -1,0 +1,21 @@
+{
+  "sourceSnapshot": "b2ac49fa9b27035fedda3c6afb85917bf136de9253bfcbaf09c3410904ec7cd1",
+  "files": {
+    "matriz-nacional.json": {
+      "bytes": 54378,
+      "sha256": "27ab252c6610e63fdd845db0d569aefdf9702d9cd2de9778e1394922182cc692"
+    },
+    "potencia-nacional.json": {
+      "bytes": 51815,
+      "sha256": "b0191812dcb77bbd15c1267fb93ffa3d1cd9635c700042a8f08993e2e7be931e"
+    },
+    "huella-climatica.json": {
+      "bytes": 6079,
+      "sha256": "d2f5e36c00c35e8b247a2de957a6ea662d65bf21dc83070f05e83f9e1acc918f"
+    },
+    "fuentes-metadatos.json": {
+      "bytes": 35646,
+      "sha256": "44ff6af243b3fbf150eb4244bfb32ebdb3668b9ad1001814156ef24c3747d400"
+    }
+  }
+}

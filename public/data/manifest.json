@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "frontend-r3-atlas-abierto-ember",
+  "modules": {
+    "atlas": {
+      "status": "atlas-open-r1",
+      "integrationApproved": true,
+      "publicationApproved": false,
+      "path": "data/atlas-abierto/atlas-abierto-provincial.json",
+      "metadataPath": "data/atlas-abierto/atlas-abierto-metadatos.json",
+      "centralesPath": "data/atlas-abierto/atlas-abierto-centrales.json",
+      "geometryPath": "data/atlas-abierto/provincias_web.geojson",
+      "geometryInsetsPath": "data/atlas-abierto/provincias_web_insulares_antartida.geojson",
+      "geometrySource": {
+        "label": "Servicio Georef · límites provinciales del IGN",
+        "url": "https://www.argentina.gob.ar/georef",
+        "coverage": "Versión descargada el 14/10/2026",
+        "note": "Fuente: Servicio Georef – argentina.gob.ar/georef (https://www.argentina.gob.ar/georef); límites provinciales del IGN. Licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.es). Datos modificados: geometría simplificada (tolerancia 0,01°, bordes compartidos conservados), coordenadas redondeadas a 4 decimales (3 en el recuadro), Tierra del Fuego, Antártida e Islas del Atlántico Sur dividida en capa principal y recuadro, y propiedades agregadas. Elaboración propia. Recuadros a distinta escala; no medir superficies."
+      }
+    },
+    "matriz": {
+      "status": "ember-r1",
+      "integrationApproved": true,
+      "publicationApproved": false,
+      "path": "data/ember/matriz-nacional.json"
+    },
+    "potencia": {
+      "status": "ember-r1",
+      "integrationApproved": true,
+      "publicationApproved": false,
+      "path": "data/ember/potencia-nacional.json"
+    },
+    "clima": {
+      "status": "ember-r1",
+      "integrationApproved": true,
+      "publicationApproved": false,
+      "path": "data/ember/huella-climatica.json"
+    }
+  }
+}

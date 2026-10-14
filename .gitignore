@@ -1,0 +1,22 @@
+# Dependencias, compilación y cachés
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+.tmp/
+test-results/
+playwright-report/
+
+# Entorno local
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Informes y capturas internos de cada ronda de trabajo (no se publican)
+reports/
+CIERRE-R4.md
+INTEGRACION-R3.md
+VALIDACION.md
+FRONTEND-R*.md
