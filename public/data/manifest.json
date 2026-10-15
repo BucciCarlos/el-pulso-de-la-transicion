@@ -5,7 +5,7 @@
     "atlas": {
       "status": "atlas-open-r1",
       "integrationApproved": true,
-      "publicationApproved": false,
+      "publicationApproved": true,
       "path": "data/atlas-abierto/atlas-abierto-provincial.json",
       "metadataPath": "data/atlas-abierto/atlas-abierto-metadatos.json",
       "centralesPath": "data/atlas-abierto/atlas-abierto-centrales.json",

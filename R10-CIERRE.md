@@ -4,6 +4,8 @@
 
 **Commit base revisado:** `d878aafa24e4e86629454df9ddb5b118c5ef1743` (`main`, frontend)
 
+**Actualización R10.1:** 14 de octubre de 2026. La reevaluación de licencias y coincidencia de recursos que sigue reemplaza la conclusión precautoria inicial sobre el bloqueo de Atlas.
+
 ## Aprobación humana
 
 El participante comunicó directamente en esta conversación que inspeccionó R9 y aprueba portada, Matriz, Atlas, Potencia, Clima y la declaración de IA, sin cambios adicionales. Esta constancia registra esa aprobación editorial de las piezas visibles. No afirma que agentes hayan realizado personalmente actividades atribuidas en el texto aprobado.
@@ -16,9 +18,11 @@ El paquete publicado indica que deriva de A3 (generación histórica y potencia 
 
 El endpoint CKAN vigente del editor para A3/A4 informa `license_id: CC-BY-4.0`; el endpoint de D1 también informa `CC-BY-4.0`: [ficha CKAN A3/A4](https://datos.energia.gob.ar/api/3/action/package_show?id=2b4dfee6-6fca-4e4d-9611-a12d65cd4aa8), [ficha CKAN D1](https://datos.energia.gob.ar/api/3/action/package_show?id=c62df6c6-73af-4039-b956-db081ff6eebe). Los registros de recursos no incluyen un `license_url`. La licencia CC BY permite compartir y adaptar con atribución, enlace a la licencia, indicación de cambios y sin sugerir aval. Georef publica expresamente CC BY 4.0, exige atribución e indicación de cambios. Las atribuciones del paquete cubren estos requisitos.
 
-**Incertidumbre pendiente:** no se encontró en la evidencia revisada un contrato o autorización de CAMMESA a la Secretaría que documente la republicación de A3/A4. La licencia del catálogo demuestra la declaración de la Secretaría como editor, pero no demuestra por sí sola ese eslabón contractual. No hay infracción acreditada; para cerrar la cadena antes de publicar Atlas se requiere confirmación documental de la Secretaría/CAMMESA o una determinación jurídica competente. La consulta en `docs/legal/consultas-institucionales.md` es un borrador no enviado. No se contactó a terceros.
+**Reevaluación R10.1:** se consultaron las fichas CKAN vigentes exactas, [A3/A4](https://datos.energia.gob.ar/api/3/action/package_show?id=2b4dfee6-6fca-4e4d-9611-a12d65cd4aa8) y [D1](https://datos.energia.gob.ar/api/3/action/package_show?id=c62df6c6-73af-4039-b956-db081ff6eebe). Ambas declaran `CC-BY-4.0` a nivel de conjunto. La ficha A3/A4 identifica a CAMMESA como organización; D1 identifica a la Subsecretaría de Eficiencia e Información Energética. Los recursos exactos fueron descargados de sus URLs oficiales y sus SHA-256 coincidieron con los tres snapshots locales (A3 12,150,073 bytes; A4 2,560,641 bytes; D1 97,545 bytes). Los recursos no contienen una licencia por archivo ni `license_url`, y no muestran una exclusión de materiales/derechos de terceros. En D1, metadatos del producto señalan que las filas ENRE/CRPEE no aportan centrales al universo final; las filas DIE indicadas son de la Secretaría.
 
-El Atlas no queda aprobado para publicación hasta resolver esa incertidumbre. La página completa incluye el paquete Atlas; por ello no se debe desplegar mientras siga incluido y bloqueado.
+La atribución pública identifica la Secretaría como fuente/editora de A3/A4 y D1, enlaza CC BY 4.0, explica las transformaciones (deduplicación, agregación, validación y exclusiones) y descarta aval institucional. Georef está atribuido separadamente con su licencia y transformaciones. La licencia CC BY permite redistribuir y adaptar bajo sus condiciones; el catálogo no puede garantizar derechos que su publicador no posea. Permanece esa posibilidad teórica, pero no apareció evidencia concreta de falta de derechos, aviso de terceros o restricción incompatible. La ausencia de un documento que reconstruya cada autorización histórica no es por sí misma una prohibición adicional de CC BY. No se obtuvo dictamen jurídico externo ni se contactó a terceros.
+
+**Determinación:** no hay impedimento concreto acreditado para redistribuir el paquete Atlas bajo la licencia declarada y con las atribuciones presentes. La aprobación humana ya está registrada. El contrato `atlas-open-r1` permite un booleano `publicationApproved`; actualizarlo a `true` expresa esa decisión de publicación y no una garantía jurídica absoluta ni un aval de terceros. Se marca aprobado conforme a la evidencia disponible, manteniendo explícito el riesgo residual anterior.
 
 ## Aprobaciones por módulo
 
@@ -26,7 +30,7 @@ Ember publica explícitamente Yearly Electricity Data bajo CC BY 4.0. Los metada
 
 | Módulo | `publicationApproved` | Motivo |
 |---|---:|---|
-| Atlas | `false` | Cadena de republicación CAMMESA → Secretaría sin evidencia documental suficiente. |
+| Atlas | `true` | Aprobación humana y recursos exactos con CC BY 4.0 y atribución conforme; no hay impedimento concreto acreditado. |
 | Matriz | `true` | Aprobación humana R10 y CC BY 4.0 de Ember con atribución incluida. |
 | Potencia | `true` | Aprobación humana R10 y CC BY 4.0 de Ember con atribución incluida. |
 | Clima | `true` | Aprobación humana R10 y CC BY 4.0 de Ember con atribución incluida. |
@@ -39,7 +43,7 @@ Se usó Node 24 del proyecto para compilar `dist/`: `npm run build` pasó, con d
 
 El remoto verificado es `BucciCarlos/el-pulso-de-la-transicion`, rama `main`, visibilidad `PRIVATE`; HEAD local coincidía con `origin/main` antes de preparar este cierre. No había cambios pendientes separados de R7 en el árbol de trabajo inspeccionado; el diff funcional pendiente corresponde a R9 y las modificaciones R10 están acotadas a aprobación, contrato y documentación. No se cambiará la visibilidad. El despliegue Netlify será manual y no se conectará GitHub. Identificador neutral sugerido: `pulso-transicion-ar`.
 
-Una vez resuelto el bloqueo Atlas, desde `frontend/` con Node 24:
+Para publicación manual, desde `frontend/` con Node 24:
 
 ```sh
 npm run build
@@ -47,6 +51,8 @@ PATH="$PWD/node_modules/node/bin:$PATH" node tools/check-public-build.mjs
 npx netlify-cli deploy --prod --dir=dist
 ```
 
-La última línea crea o selecciona el sitio manual durante el flujo de CLI y despliega directamente a producción. No ejecutarla antes de resolver el bloqueo y recibir la decisión final de publicación. Después, abrir la URL en ventana privada y verificar portada, cuatro rutas con hash, recursos JSON/GeoJSON, atribuciones/licencias, consola y Network.
+La última línea crea o selecciona el sitio manual durante el flujo de CLI y despliega directamente a producción. La ejecución sigue sujeta a la decisión final de publicación. Después, abrir la URL en ventana privada y verificar portada, cuatro rutas con hash, recursos JSON/GeoJSON, atribuciones/licencias, consola y Network.
 
-**Estado al cierre:** preparado localmente para publicación manual, pero bloqueado para desplegar el sitio completo por la incertidumbre documentada de derechos de Atlas. No hubo deploy ni publicación pública.
+**Estado al cierre R10.1:** los cuatro módulos tienen `publicationApproved: true`; el sitio está preparado técnicamente para publicación manual. La incertidumbre residual de derechos no constituye un impedimento acreditado según la evidencia revisada. No hubo deploy ni publicación pública. La admisibilidad en el concurso por la regla de visualizaciones con asistencia de IA sigue sin resolución documentada y es independiente de esta licencia.
+
+La comprobación focal posterior al cambio pasó: prueba de Atlas/manifiesto (37 tests), TypeScript y build, e inspector público (21 archivos, 14 assets de datos, hashes coincidentes, sin recursos restringidos detectados). No se repitieron suites exhaustivas.

@@ -27,18 +27,18 @@ En la primera ejecución, elegir crear un sitio manual cuando la CLI lo solicite
 
 Como alternativa de interfaz, iniciar sesión en Netlify, elegir **Add new project → Deploy manually** y arrastrar el contenido de `frontend/dist/` al área de deploy. Para actualizarlo, compilar de nuevo y cargar la nueva carpeta `dist/` desde el panel Deploys del mismo sitio. No subir la carpeta `frontend/` completa.
 
-## Estado editorial y bloqueo
+## Estado editorial y permiso de publicación
 
 `public/data/manifest.json` separa integración y permiso editorial por módulo:
 
 | Módulo | Estado de integración | Aprobación de publicación |
 |---|---|---|
-| Atlas | `atlas-open-r1` | Bloqueado por incertidumbre documentada en la cadena CAMMESA → Secretaría (`false`) |
+| Atlas | `atlas-open-r1` | Aprobado (`true`) |
 | Matriz | `ember-r1` | Aprobado (`true`) |
 | Potencia | `ember-r1` | Aprobado (`true`) |
 | Clima | `ember-r1` | Aprobado (`true`) |
 
-El participante confirmó el 14/10/2026 su aprobación de la portada, los cuatro módulos y la declaración de IA. La autorización no resuelve incertidumbres de derechos ni equivale a una revisión jurídica de terceros. La publicación del sitio completo sigue bloqueada hasta aclarar la cadena de redistribución de Atlas o retirar ese contenido mediante una decisión posterior.
+El participante confirmó el 14/10/2026 su aprobación de la portada, los cuatro módulos y la declaración de IA. La revisión R10.1 comprobó las licencias CC BY 4.0 en los registros CKAN exactos de A3/A4 y D1, y que los snapshots locales coinciden con las descargas actuales. No hay una restricción específica ni una infracción acreditada. Se mantiene el riesgo residual ordinario de que el catálogo no prueba derechos ajenos que el publicador eventualmente no posea; no hay evidencia concreta de que eso ocurra y no se exigió una garantía de toda la cadena histórica para esta aprobación. La regla del concurso sobre visualizaciones con asistencia de IA sigue separada y pendiente de aclaración para la admisibilidad de una presentación.
 
 ## Comprobación de exposición y límites
 

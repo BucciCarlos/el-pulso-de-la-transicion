@@ -48,7 +48,7 @@ const manifest=json('dist/data/manifest.json');
 assert.equal(manifest.modules.atlas.status,'atlas-open-r1');
 for(const module of ['matriz','potencia','clima'])assert.equal(manifest.modules[module].status,'ember-r1');
 for(const module of Object.values(manifest.modules))assert.equal(module.integrationApproved,true);
-assert.equal(manifest.modules.atlas.publicationApproved,false,'Atlas mantiene el bloqueo documentado de derechos');
+assert.equal(manifest.modules.atlas.publicationApproved,true,'Atlas cuenta con aprobación editorial y licencia pública documentada');
 for(const module of ['matriz','potencia','clima'])assert.equal(manifest.modules[module].publicationApproved,true,`${module} debe reflejar la aprobación editorial y la licencia CC BY de Ember`);
 const files=walk(resolve(root,'dist')).map(path=>({path:relative(resolve(root,'dist'),path),bytes:statSync(path).size}));
 for(const file of files){
