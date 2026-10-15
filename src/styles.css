@@ -12,3 +12,4 @@ summary{cursor:pointer;min-height:44px;padding:12px 0;color:var(--action)}.serie
 .atlas-coverage{border-left:3px solid var(--action);background:var(--context);padding:16px 20px;margin:24px 0}.atlas-coverage h3{font-size:1.125rem}.atlas-coverage p:last-child{margin-bottom:0}.marker-control{margin:16px 0}.marker-control p{margin-top:12px}.plant-marker{cursor:pointer}
 
 .method,.global-method,.map-source,.atlas-coverage,.marker-control{overflow-wrap:anywhere}
+.map-body>.map-tooltip{position:absolute;z-index:2;pointer-events:none;max-width:min(300px,calc(100% - 16px));max-height:min(60vh,calc(100% - 16px));overflow:auto;overflow-wrap:anywhere}
