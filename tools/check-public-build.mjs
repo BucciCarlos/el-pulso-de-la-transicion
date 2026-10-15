@@ -47,10 +47,9 @@ assert.deepEqual(read('dist/data/manifest.json'),read('public/data/manifest.json
 const manifest=json('dist/data/manifest.json');
 assert.equal(manifest.modules.atlas.status,'atlas-open-r1');
 for(const module of ['matriz','potencia','clima'])assert.equal(manifest.modules[module].status,'ember-r1');
-for(const module of Object.values(manifest.modules)){
- assert.equal(module.integrationApproved,true);
- assert.equal(module.publicationApproved,false);
-}
+for(const module of Object.values(manifest.modules))assert.equal(module.integrationApproved,true);
+assert.equal(manifest.modules.atlas.publicationApproved,false,'Atlas mantiene el bloqueo documentado de derechos');
+for(const module of ['matriz','potencia','clima'])assert.equal(manifest.modules[module].publicationApproved,true,`${module} debe reflejar la aprobación editorial y la licencia CC BY de Ember`);
 const files=walk(resolve(root,'dist')).map(path=>({path:relative(resolve(root,'dist'),path),bytes:statSync(path).size}));
 for(const file of files){
  assert(file.path==='index.html'||expected.has(file.path)||/^assets\/index-[\w-]+\.(js|css)$/.test(file.path)||/^assets\/source-(sans-3|serif-4)-latin-wght-normal-[\w-]+\.woff2$/.test(file.path)||/^licenses\/source-(sans-3|serif-4)-OFL\.txt$/.test(file.path),`Archivo fuera del conjunto público: ${file.path}`);

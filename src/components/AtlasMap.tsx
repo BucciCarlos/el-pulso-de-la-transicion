@@ -14,7 +14,7 @@ export function AtlasMap({geometry,insets,rows,query,allRows,select,boundsOverri
   useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){setHover(null);setPlantHover(null);}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[]);
   useEffect(()=>{if(!ref.current||typeof ResizeObserver==='undefined')return;const ro=new ResizeObserver(([e])=>setWidth(Math.max(240,e.contentRect.width)));ro.observe(ref.current);return()=>ro.disconnect();},[]);
   const bounds=boundsOverride??scaleBounds(allRows,query.technology);
-  if(query.measure==='gwh'&&geometry.features.some(f=>!f.properties.anchor))return <p className="state">Faltan puntos interiores aprobados para los símbolos. Usá el ranking territorial.</p>;
+  if(query.measure==='gwh'&&geometry.features.some(f=>!f.properties.anchor))return <p className="state">No se pueden ubicar algunos símbolos con la geometría disponible. Usá el ranking territorial.</p>;
   const main=forD3(geometry);
   const projection=geoConicEqualArea().parallels([-25,-45]).rotate([64,0]).fitExtent([[24,20],[736,720]],main);
   const path=geoPath(projection);

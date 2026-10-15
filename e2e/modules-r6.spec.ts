@@ -69,7 +69,7 @@ test('R6: los filtros, el año de lectura y la tabla siguen funcionando',async({
  await page.getByRole('button',{name:'Actualizar consulta'}).click();await expect(page.locator('.applied-summary')).toContainText('2015–2024');
  await page.getByRole('combobox',{name:'Consultar año',exact:true}).selectOption('2016');await expect(page.locator('.point-reading')).toContainText('2016');
  expect(await page.locator('#tabla tbody tr').count()).toBeGreaterThan(0);
- await expect(page.getByRole('radio',{name:'Serie de la tecnología destacada'})).toBeDisabled();
+ await expect(page.getByRole('radio',{name:'Series de tecnologías elegidas'})).toBeDisabled();
  // Los saltos de teclado llegan a la consulta y a los datos.
  await page.getByRole('link',{name:'Saltar a la consulta'}).focus();await page.keyboard.press('Enter');
  await expect(page.locator('#consulta')).toBeFocused();

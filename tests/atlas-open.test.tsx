@@ -3,7 +3,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {render,screen,within} from '@testing-library/react';
+import {fireEvent,render,screen,within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import {parseOpenAtlas,adaptOpenAtlas,openBounds,eligiblePlants,atlasStateLabel} from '../src/atlasOpen';
 import {parseGeometry,loadModule,parseManifest} from '../src/data';
@@ -27,7 +27,7 @@ describe('Atlas abierto: assets reales y contrato',()=>{
    const original=json('atlas-abierto-provincial.json');expect(loaded.atlasOpen!.provincial).toEqual(original);
    render(<MemoryRouter><Atlas data={loaded} query={q} update={()=>{}} announce={()=>{}} retryMap={()=>{}}/></MemoryRouter>);
    expect(screen.getByRole('button',{name:'Reintentar mapa'})).toBeVisible();expect(document.querySelectorAll('.rank-row')).toHaveLength(8);
-   expect(within(screen.getByRole('table',{name:/Generación localizada/})).getAllByRole('row')).toHaveLength(25);expect(screen.getByRole('heading',{name:/Generación nacional del conjunto/})).toBeVisible();
+   expect(within(screen.getByRole('table',{name:/Generación localizada/})).getAllByRole('row')).toHaveLength(11);expect(screen.getByRole('heading',{name:/Generación nacional del conjunto/})).toBeVisible();
   }finally{vi.unstubAllGlobals();}
  });
 
@@ -65,10 +65,10 @@ describe('Atlas abierto: assets reales y contrato',()=>{
  };
  for(const [name,change] of Object.entries(corruptions))it(`rechaza ${name}`,()=>{const r=inputs();change(r);expect(()=>parseOpenAtlas(...r)).toThrow(/incompatible/);});
  it('carga solo assets abiertos desde el manifiesto único, sin CSV privados',async()=>{const requests:string[]=[];vi.stubGlobal('fetch',vi.fn(async(path:string)=>{requests.push(path);const file=path.endsWith('manifest.json')?resolve(root,'public/data/manifest.json'):resolve(folder,path.split('/').at(-1)!);return {ok:true,json:async()=>JSON.parse(readFileSync(file,'utf8'))};}));try{const loaded=await loadModule('atlas',new AbortController().signal);expect('atlasOpen' in loaded).toBe(true);expect(requests).toHaveLength(6);expect(requests.every(x=>!x.includes('__local-review')&&!x.endsWith('.csv'))).toBe(true);}finally{vi.unstubAllGlobals();}});
- it('manifiesto integra Atlas abierto y preserva los tres módulos Ember',()=>{const m=parseManifest(JSON.parse(readFileSync(resolve(root,'public/data/manifest.json'),'utf8')));expect(m.modules.atlas).toMatchObject({status:'atlas-open-r1',integrationApproved:true,publicationApproved:false});for(const id of ['matriz','potencia','clima'] as const)expect(m.modules[id].status).toBe('ember-r1');});
+ it('manifiesto conserva Atlas bloqueado y habilita los tres módulos Ember aprobados',()=>{const m=parseManifest(JSON.parse(readFileSync(resolve(root,'public/data/manifest.json'),'utf8')));expect(m.modules.atlas).toMatchObject({status:'atlas-open-r1',integrationApproved:true,publicationApproved:false});for(const id of ['matriz','potencia','clima'] as const)expect(m.modules[id]).toMatchObject({status:'ember-r1',integrationApproved:true,publicationApproved:true});});
 });
 describe('Atlas abierto: presentación',()=>{
- it('tabla usa total y aporte publicados del año 2019',()=>{const d=data();render(<MemoryRouter><Atlas data={d} query={q} update={()=>{}} announce={()=>{}}/></MemoryRouter>);const table=screen.getByRole('table',{name:/Generación localizada/});expect(within(table).getAllByRole('row')).toHaveLength(25);for(const r of d.atlasOpen!.provincial.totales.filter(r=>r.anio===2019&&r.generacion_gwh!==null))expect(table).toHaveTextContent(format(r.generacion_gwh));expect(screen.getByRole('complementary',{name:'Cobertura de atribución'})).toHaveTextContent(format(d.atlasOpen!.provincial.cobertura_nacional.find(r=>r.anio===2019&&r.tecnologia==='total')!.pct_atribuido,'%',3));});
+ it('pagina la tabla territorial y conserva valores al cambiar tamaño',()=>{const d=data();render(<MemoryRouter><Atlas data={d} query={q} update={()=>{}} announce={()=>{}}/></MemoryRouter>);const table=screen.getByRole('table',{name:/Generación localizada/});expect(within(table).getAllByRole('row')).toHaveLength(11);expect(screen.getByRole('status')).toHaveTextContent('Página 1 de 3 · 1–10 de 24 registros');fireEvent.click(screen.getByRole('button',{name:'Siguiente'}));expect(screen.getByRole('status')).toHaveTextContent('Página 2 de 3 · 11–20 de 24 registros');const before=table.textContent;fireEvent.change(screen.getByRole('combobox',{name:'Filas por página'}),{target:{value:'25'}});expect(screen.getByRole('status')).toHaveTextContent('Página 1 de 1 · 1–24 de 24 registros');expect(within(table).getAllByRole('row')).toHaveLength(25);expect(table.textContent).not.toEqual(before);expect(table).toHaveTextContent('GWh');});
  it('biogás advierte cobertura y no ofrece ranking ni puestos',()=>{const d=data();render(<MemoryRouter><Atlas data={d} query={{...q,technology:'biogas'}} update={()=>{}} announce={()=>{}}/></MemoryRouter>);expect(screen.getByText('Biogás: cobertura limitada.')).toBeVisible();expect(document.querySelectorAll('.rank-row')).toHaveLength(0);expect(screen.getByRole('table',{name:/Generación localizada/})).toHaveTextContent('No se ofrece ranking');});
  it('fuente y licencia del Atlas no se atribuyen a Ember',()=>{render(<Method source={data().source}/>);expect(screen.getByRole('link',{name:/Secretaría de Energía/})).toHaveAttribute('href',expect.stringContaining('datos.energia.gob.ar'));expect(screen.getByRole('link',{name:'Licencia CC BY 4.0'})).toBeVisible();expect(screen.queryByRole('link',{name:'Metodología de Ember'})).not.toBeInTheDocument();expect(screen.getByText(/no sugiere/)).toBeVisible();});
 });

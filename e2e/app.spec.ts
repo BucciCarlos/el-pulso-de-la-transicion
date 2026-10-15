@@ -13,18 +13,47 @@ test('R4 producción: Antes/Ahora conserva el borrador hasta aplicar',async({pag
 test('R4 producción: 404 cartográfico conserva tablas y permite recuperar el mapa',async({page})=>{
  await page.route('**/provincias_web.geojson',route=>route.fulfill({status:404,body:'missing'}));
  await page.goto('http://127.0.0.1:4173/#/atlas');await expect(page.getByRole('heading',{name:'No se pudo mostrar el mapa',exact:true})).toBeVisible();
- await expect(page.locator('#tabla tbody tr')).toHaveCount(24);await expect(page.locator('.rank-row')).toHaveCount(8);await expect(page.locator('.chart')).toBeVisible();
+ await expect(page.locator('#tabla tbody tr')).toHaveCount(10);await expect(page.locator('.rank-row')).toHaveCount(8);await expect(page.locator('.chart')).toBeVisible();
  await page.locator('.province-list input').first().click();await expect(page.locator('.province-list input').first()).toBeChecked();await expect(page.locator('.comparison')).toContainText('Buenos Aires');await expect(page.locator('.comparison')).toContainText('1.567,28 GWh');
  await page.unroute('**/provincias_web.geojson');await page.getByRole('button',{name:'Reintentar mapa',exact:true}).click();await expect(page.locator('.atlas-map')).toBeVisible();await expect(page.locator('.province-list input').first()).toBeChecked();
 });
 
-test('R4 producción: declaración IA accesible y pendiente de aprobación',async({page})=>{
- await page.setViewportSize({width:320,height:844});await page.goto('http://127.0.0.1:4173/#/atlas');await expect(page.locator('.atlas-map')).toBeVisible();
- const summary=page.locator('#uso-ia summary');await summary.focus();await page.keyboard.press('Enter');
- await expect(page.locator('#uso-ia')).toContainText('Codex (OpenAI)');await expect(page.locator('#uso-ia')).toContainText('revisión de las visualizaciones finales permanece pendiente');
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+test('Declaración IA aprobada y footer mínimo, abiertos y cerrados en escritorio y móvil',async({page})=>{
+ await page.setViewportSize({width:1280,height:900});await page.goto('http://127.0.0.1:4173/#/atlas');await expect(page.locator('.atlas-map')).toBeVisible();
+ const disclosure=page.locator('#uso-ia'),summary=disclosure.locator('summary'),footer=page.locator('.site-footer');
+ await expect(footer.locator(':scope > p')).toHaveText(['El pulso de la transición · Exploración interactiva']);await expect(summary).toHaveText('Transparencia sobre el uso de inteligencia artificial');await expect(disclosure).not.toHaveAttribute('open','');
+ await summary.focus();await page.keyboard.press('Enter');await expect(disclosure).toHaveAttribute('open','');await expect(disclosure.locator('h3')).toHaveText('Cómo utilicé la inteligencia artificial');
+ await expect(disclosure.locator('p')).toHaveText([
+  'Elegí abordar la transición energética argentina porque me interesaba explorar cómo fue evolucionando nuestro sistema eléctrico y encontrar una manera clara, visual e interactiva de contar esos cambios.',
+  'Para desarrollar este proyecto utilicé herramientas de inteligencia artificial como ChatGPT/Codex (OpenAI) y Claude Code (Anthropic), que me acompañaron en distintas etapas del proceso.',
+  'Las utilicé como apoyo para investigar y comparar fuentes, analizar, procesar y validar datos, desarrollar y revisar código, realizar pruebas técnicas y explorar alternativas de diseño y visualización.',
+  'La información presentada proviene principalmente de datos públicos de Ember y de la Secretaría de Energía de Argentina. En cada módulo incluí las fuentes correspondientes, junto con las aclaraciones metodológicas y las limitaciones de los datos.',
+  'Definí la temática, el enfoque narrativo y la dirección general del proyecto, y participé en la elección y revisión de sus visualizaciones e interacciones.',
+  'La inteligencia artificial fue una herramienta de asistencia durante el desarrollo. Las decisiones creativas, la interpretación de los resultados y la responsabilidad sobre el contenido y la presentación final son mías.',
+ ]);
+ await expect(disclosure).not.toContainText(/el participante|revisión humana pendiente/i);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
+ await disclosure.screenshot({path:'test-results/declaracion-ia-desktop.png'});await summary.focus();await page.keyboard.press('Enter');await expect(disclosure).not.toHaveAttribute('open','');
+ await page.setViewportSize({width:320,height:844});await expect(footer.locator(':scope > p')).toHaveText(['El pulso de la transición · Exploración interactiva']);await expect(disclosure).not.toHaveAttribute('open','');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await summary.focus();await page.keyboard.press('Enter');await expect(disclosure).toHaveAttribute('open','');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);await disclosure.screenshot({path:'test-results/declaracion-ia-320.png'});
+});
+
+test('Paginación territorial accesible y ajuste responsive',async({page})=>{
+ await page.setViewportSize({width:1280,height:900});await page.goto('/#/atlas');await expect(page.locator('.atlas-map')).toBeVisible();
+ const table=page.getByRole('table',{name:/Generación localizada/});await expect(table.locator('tbody tr')).toHaveCount(10);await expect(page.getByRole('status').filter({hasText:'registros'})).toContainText('Página 1 de 3 · 1–10 de 24 registros');
+ const next=page.getByRole('button',{name:'Siguiente'});await next.focus();await page.keyboard.press('Enter');await expect(page.getByRole('status').filter({hasText:'registros'})).toContainText('Página 2 de 3 · 11–20 de 24 registros');
+ await page.getByRole('combobox',{name:'Filas por página'}).selectOption('25');await expect(table.locator('tbody tr')).toHaveCount(24);await expect(page.getByRole('status').filter({hasText:'registros'})).toContainText('Página 1 de 1 · 1–24 de 24 registros');
+ await page.setViewportSize({width:320,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
- await page.locator('#uso-ia').screenshot({path:'test-results/declaracion-ia-r4-320.png'});
+});
+
+test('Filtro múltiple nacional controla tabla y gráfico sin alterar totales',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/#/matriz');await expect(page.locator('.chart')).toBeVisible();
+ const table=page.locator('#tabla table');const checks=page.locator('.tech-filter input[type=checkbox]');await expect(checks).toHaveCount(8);await expect(table.locator('tbody tr')).toHaveCount(10);
+ for(const check of await checks.all())await check.uncheck();await expect(page.getByRole('status').filter({hasText:'registros'})).toContainText('0–0 de 0 registros');await expect(page.getByText(/No hay tecnologías seleccionadas/)).toBeVisible();
+ await checks.nth(0).check();await checks.nth(1).check();await expect(page.locator('.chart-legend span')).toHaveCount(2);await expect(table.locator('tbody tr')).toHaveCount(10);await expect(page.getByRole('status').filter({hasText:'registros'})).toContainText('1–10 de 22 registros');
+ await page.getByRole('combobox',{name:'Filas por página'}).selectOption('25');await expect(table.locator('tbody tr')).toHaveCount(22);await expect(page.getByRole('status').filter({hasText:'registros'})).toContainText('1–22 de 22 registros');
+ await page.locator('.tech-filter').getByRole('button',{name:'Mostrar todas'}).click();await expect(table.locator('tbody tr')).toHaveCount(25);await expect(page.locator('.chart-legend span')).toHaveCount(8);await expect(errors).toEqual([]);
+ await page.setViewportSize({width:320,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
 });
 
 test('Atlas real: mapa completo, consulta explícita, dos provincias y URL',async({page})=>{
@@ -53,7 +82,7 @@ test('Antes/Ahora conserva geometría y dominio',async({page})=>{
 test('Ember: tecnologías, porcentajes, período, potencia y ambos indicadores climáticos',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/#/matriz');await expect(page.locator('.chart-legend')).toContainText('Nuclear');await expect(page.locator('.chart-legend')).toContainText('Hidráulica');await expect(page.locator('.point-reading')).toContainText('153.349 GWh');
- await page.getByRole('combobox',{name:'Destacar tecnología',exact:true}).selectOption('ember:solar');await page.getByRole('combobox',{name:'Medida',exact:true}).selectOption('aporte');await page.getByRole('combobox',{name:'Desde',exact:true}).selectOption('2020');await page.getByRole('button',{name:'Actualizar consulta'}).click();await page.getByRole('radio',{name:'Serie de la tecnología destacada'}).click();await expect(page.locator('.chart h3')).toHaveText('Solar · 2020–2025');await expect(page.locator('.chart figcaption')).toContainText('%');await expect(page.locator('.point-reading')).toContainText('3,362 %');
+ await page.getByRole('combobox',{name:'Destacar tecnología',exact:true}).selectOption('ember:solar');await page.getByRole('combobox',{name:'Medida',exact:true}).selectOption('aporte');await page.getByRole('combobox',{name:'Desde',exact:true}).selectOption('2020');await page.getByRole('button',{name:'Actualizar consulta'}).click();await page.getByRole('radio',{name:'Series de tecnologías elegidas'}).click();await expect(page.locator('.chart h3')).toHaveText('Tecnologías seleccionadas · 2020–2025');await expect(page.locator('.chart figcaption')).toContainText('%');await expect(page.locator('.point-reading')).toContainText('3,362 %');
  const select=page.getByRole('combobox',{name:'Consultar año',exact:true});await select.focus();await page.keyboard.press('Home');await page.keyboard.press('Enter');await expect(select).toHaveValue('2020');await expect(page.locator('.point-reading')).toContainText('0,929 %');
  await page.getByRole('link',{name:'Potencia instalada y generación',exact:true}).click();await expect(page.getByRole('heading',{name:'Potencia instalada anual · Eólica · 2015–2025'})).toBeVisible();await expect(page.getByRole('heading',{name:'Generación bruta anual · Eólica · 2015–2025'})).toBeVisible();await expect(page.getByRole('combobox',{name:'Parque',exact:true})).toHaveCount(0);await expect(page.locator('.point-reading').first()).toContainText('4.500 MW');
  await page.getByRole('combobox',{name:'Tecnología',exact:true}).selectOption('ember:gas');await page.getByRole('combobox',{name:'Hasta',exact:true}).selectOption('2024');await page.getByRole('button',{name:'Actualizar consulta'}).click();await expect(page.locator('.chart h3').first()).toHaveText('Potencia instalada anual · Gas · 2015–2024');
@@ -122,7 +151,7 @@ test('Atlas abierto: enlace inválido 2025 y recuperación explícita',async({pa
 });
 
 test('Atlas abierto: San Luis cero y Tierra del Fuego sin registro',async({page})=>{
- await page.goto('/#/atlas');await expect(page.locator('.atlas-map')).toBeVisible();await page.getByRole('combobox',{name:'Año final',exact:true}).selectOption('2016');await page.getByRole('button',{name:'Actualizar consulta'}).click();await expect(page.locator('.applied-summary')).toContainText('2015–2016');
+ await page.goto('/#/atlas');await expect(page.locator('.atlas-map')).toBeVisible();await page.getByRole('combobox',{name:'Año final',exact:true}).selectOption('2016');await page.getByRole('button',{name:'Actualizar consulta'}).click();await expect(page.locator('.applied-summary')).toContainText('2015–2016');await page.getByRole('combobox',{name:'Filas por página'}).selectOption('25');
  const zero=page.locator('#tabla tbody tr').filter({has:page.getByRole('rowheader',{name:'San Luis',exact:true})});await expect(zero).toContainText('0 GWh');await expect(zero).toContainText('Cero reportado');
  const absent=page.locator('#tabla tbody tr').filter({has:page.getByRole('rowheader',{name:'Tierra del Fuego',exact:true})});await expect(absent).toContainText('Sin registro (no es cero)');await expect(absent).not.toContainText('0 GWh');
 });

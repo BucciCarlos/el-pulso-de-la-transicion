@@ -21,19 +21,19 @@
     "matriz": {
       "status": "ember-r1",
       "integrationApproved": true,
-      "publicationApproved": false,
+      "publicationApproved": true,
       "path": "data/ember/matriz-nacional.json"
     },
     "potencia": {
       "status": "ember-r1",
       "integrationApproved": true,
-      "publicationApproved": false,
+      "publicationApproved": true,
       "path": "data/ember/potencia-nacional.json"
     },
     "clima": {
       "status": "ember-r1",
       "integrationApproved": true,
-      "publicationApproved": false,
+      "publicationApproved": true,
       "path": "data/ember/huella-climatica.json"
     }
   }
