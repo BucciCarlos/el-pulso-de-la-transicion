@@ -93,10 +93,10 @@ Este proyecto se desarrolló con asistencia de IA, que no se considera autora de
 - Codex (OpenAI): asistencia en programación, correcciones y auditoría técnica de etapas anteriores. No existe un registro verificable de modelo y versión para todas esas etapas.
 - Claude Code (Anthropic; modelo Claude Sonnet 5.5, `claude-sonnet-5-5` según el entorno de la sesión): portada narrativa (R5) y armonización visual de los módulos internos (R6), incluidas sus pruebas y documentación.
 
-La IA asistió la exploración de fuentes, la preparación y validación de datos, la programación, las pruebas y la revisión técnica. Las cifras proceden de Ember y de la Secretaría de Energía. La declaración definitiva de uso de IA y la revisión humana de las visualizaciones finales siguen pendientes de aprobación del autor.
+La IA asistió la exploración de fuentes, la preparación y validación de datos, la programación, las pruebas y la revisión técnica. Las cifras proceden de Ember y de la Secretaría de Energía. El 14 de octubre de 2026 el autor aprobó la declaración de IA y las visualizaciones de la revisión R9. El alcance de esa aprobación está registrado en [R10-CIERRE.md](R10-CIERRE.md).
 
 ## Autor y estado
 
-- **Autor:** [@BucciCarlos](https://github.com/BucciCarlos)
+- **Autor:** Carlos Matías Bucci · [LinkedIn](https://www.linkedin.com/in/carlosmatiasbucci/) · [GitHub](https://github.com/BucciCarlos)
 - **Estado:** terminado y enviado al concurso Contar con Datos 2026.
 - **Licencia del código:** este repositorio todavía no declara una licencia para el código propio; hasta que se decida, rigen los derechos de autor por defecto. Los datos y las tipografías conservan las licencias indicadas.

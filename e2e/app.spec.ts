@@ -18,10 +18,16 @@ test('R4 producción: 404 cartográfico conserva tablas y permite recuperar el m
  await page.unroute('**/provincias_web.geojson');await page.getByRole('button',{name:'Reintentar mapa',exact:true}).click();await expect(page.locator('.atlas-map')).toBeVisible();await expect(page.locator('.province-list input').first()).toBeChecked();
 });
 
-test('Declaración IA aprobada y footer mínimo, abiertos y cerrados en escritorio y móvil',async({page})=>{
+test('Declaración de IA y crédito de autoría en escritorio y móvil',async({page})=>{
  await page.setViewportSize({width:1280,height:900});await page.goto('http://127.0.0.1:4173/#/atlas');await expect(page.locator('.atlas-map')).toBeVisible();
  const disclosure=page.locator('#uso-ia'),summary=disclosure.locator('summary'),footer=page.locator('.site-footer');
- await expect(footer.locator(':scope > p')).toHaveText(['El pulso de la transición · Exploración interactiva']);await expect(summary).toHaveText('Transparencia sobre el uso de inteligencia artificial');await expect(disclosure).not.toHaveAttribute('open','');
+ await expect(footer.locator(':scope > p')).toHaveText([
+  'El pulso de la transición · Exploración interactiva',
+  'Autoría · Carlos Matías Bucci · LinkedIn · GitHub',
+ ]);
+ await expect(footer.getByRole('link',{name:'LinkedIn',exact:true})).toHaveAttribute('href','https://www.linkedin.com/in/carlosmatiasbucci/');
+ await expect(footer.getByRole('link',{name:'GitHub',exact:true})).toHaveAttribute('href','https://github.com/BucciCarlos');
+ await expect(summary).toHaveText('Transparencia sobre el uso de inteligencia artificial');await expect(disclosure).not.toHaveAttribute('open','');
  await summary.focus();await page.keyboard.press('Enter');await expect(disclosure).toHaveAttribute('open','');await expect(disclosure.locator('h3')).toHaveText('Cómo utilicé la inteligencia artificial');
  await expect(disclosure.locator('p')).toHaveText([
   'Elegí abordar la transición energética argentina porque me interesaba explorar cómo fue evolucionando nuestro sistema eléctrico y encontrar una manera clara, visual e interactiva de contar esos cambios.',
@@ -33,7 +39,9 @@ test('Declaración IA aprobada y footer mínimo, abiertos y cerrados en escritor
  ]);
  await expect(disclosure).not.toContainText(/el participante|revisión humana pendiente/i);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
  await disclosure.screenshot({path:'test-results/declaracion-ia-desktop.png'});await summary.focus();await page.keyboard.press('Enter');await expect(disclosure).not.toHaveAttribute('open','');
- await page.setViewportSize({width:320,height:844});await expect(footer.locator(':scope > p')).toHaveText(['El pulso de la transición · Exploración interactiva']);await expect(disclosure).not.toHaveAttribute('open','');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await summary.focus();await page.keyboard.press('Enter');await expect(disclosure).toHaveAttribute('open','');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);await disclosure.screenshot({path:'test-results/declaracion-ia-320.png'});
+ await page.setViewportSize({width:320,height:844});await expect(footer.getByRole('link',{name:'LinkedIn',exact:true})).toBeVisible();
+ await expect(footer.getByRole('link',{name:'GitHub',exact:true})).toBeVisible();
+ await expect(disclosure).not.toHaveAttribute('open','');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await summary.focus();await page.keyboard.press('Enter');await expect(disclosure).toHaveAttribute('open','');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);await disclosure.screenshot({path:'test-results/declaracion-ia-320.png'});
 });
 
 test('Paginación territorial accesible y ajuste responsive',async({page})=>{
